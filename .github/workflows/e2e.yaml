@@ -4,6 +4,9 @@ on:
   push:
     branches: [master]
 
+permissions:
+  contents: read
+
 jobs:
   e2e:
     name: E2E Tests
@@ -16,7 +19,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: daltoniam/crush
-          ref: 741c42d8b2232983e1d7a48227c4d0d7a132ba03 # Reachable stacked dependency: aleksclark/crush#13; repin after merge.
+          ref: 2ec609db087151c22dc8d01c04142472792a7d0d # Validation only: combined policy+sync daltoniam/crush#1.
           path: crush-plugin-poc
 
       - name: Set up Go
