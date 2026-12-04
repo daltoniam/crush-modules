@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [master]
 
+permissions:
+  contents: read
+
 jobs:
   build:
     name: Build (${{ matrix.os }}-${{ matrix.arch }})
@@ -22,10 +25,10 @@ jobs:
             runner: ubuntu-latest
           - os: darwin
             arch: amd64
-            runner: macos-latest
+            runner: macos-15-intel
           - os: darwin
             arch: arm64
-            runner: macos-latest
+            runner: macos-15-intel
           - os: windows
             arch: amd64
             runner: windows-latest
@@ -37,14 +40,14 @@ jobs:
       - name: Checkout crush-plugin-poc
         uses: actions/checkout@v4
         with:
-          repository: aleksclark/crush
-          ref: 1a7dd29c64fb6ed9914d1839a5bd9098fe0dedbe # Includes versioned xcrush replacements.
+          repository: daltoniam/crush
+          ref: 444db6d6d59e5f007f0c38bf7f660944fca1e135 # Validation only: repaired policy+sync daltoniam/crush#2.
           path: crush-plugin-poc
 
       - name: Set up Go
         uses: actions/setup-go@v5
         with:
-          go-version: '1.26.6'
+          go-version: '1.27.4'
           cache-dependency-path: |
             go.sum
             otlp/go.sum
