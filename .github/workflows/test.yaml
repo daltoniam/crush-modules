@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: daltoniam/crush
-          ref: 2ec609db087151c22dc8d01c04142472792a7d0d # Validation only: combined policy+sync daltoniam/crush#1.
+          ref: 444db6d6d59e5f007f0c38bf7f660944fca1e135 # Validation only: repaired policy+sync daltoniam/crush#2.
           path: crush-plugin-poc
 
       - name: Set up Go
